@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+*.sqlite*
+*.log
+build/
+dist/
+.codex/
+.DS_Store
+.idea/
+
+/QuotaSleep.exe
