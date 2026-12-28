@@ -1,0 +1,574 @@
+{
+  "brand.full": {
+    "zh": "Quota Sleep · 额度守候",
+    "en": "Quota Sleep"
+  },
+  "boot.invalid": {
+    "zh": "安装资源无效。",
+    "en": "Invalid bundled resources."
+  },
+  "boot.failed": {
+    "zh": "无法打开额度守候。请确认本机有可用空间，或将应用重新复制后再试。\n",
+    "en": "Could not start Quota Sleep. Check your free disk space or copy the app again.\n"
+  },
+  "brand.name": {
+    "zh": "额度守候",
+    "en": "Quota Sleep"
+  },
+  "error.timeout": {
+    "zh": "连接超时。请打开并登录官方 Codex，再点刷新。",
+    "en": "Timed out. Open Codex, sign in, and refresh."
+  },
+  "error.component": {
+    "zh": "本机组件未启动，请重新打开额度守候。",
+    "en": "The local component did not start. Reopen Quota Sleep."
+  },
+  "notice.copied": {
+    "zh": "已复制。粘贴到任务第一行，下一行写任务。",
+    "en": "Copied. Paste the marker on the first line and your task on the next."
+  },
+  "notice.clipboard": {
+    "zh": "未能使用剪贴板；可手动在第一行写 [quota-sleep]。",
+    "en": "Clipboard unavailable. Type [quota-sleep] on the first line instead."
+  },
+  "quota.reading": {
+    "zh": "正在读取官方 Codex 的账户额度…",
+    "en": "Reading your Codex account quota…"
+  },
+  "quota.reset": {
+    "zh": "重置 ",
+    "en": "Resets "
+  },
+  "quota.updated": {
+    "zh": "上次读取 ",
+    "en": "Last checked "
+  },
+  "quota.shared": {
+    "zh": " · 账户内的所有任务共享额度",
+    "en": " · Shared by all tasks on this account"
+  },
+  "folder.choose": {
+    "zh": "选择你在 Codex 中打开的项目文件夹",
+    "en": "Choose the project folder you opened in Codex"
+  },
+  "project.select": {
+    "zh": "先选一个要守候的项目",
+    "en": "Choose a project to protect"
+  },
+  "project.intro": {
+    "zh": "选你在 Codex 里打开的文件夹。接入后，额度低时任务在原地等，恢复后再继续。",
+    "en": "Choose the folder you use in Codex. When quota runs low, the task waits in place until the quota refreshes."
+  },
+  "action.pick": {
+    "zh": "选择项目文件夹",
+    "en": "Choose project folder"
+  },
+  "project.scope": {
+    "zh": "不改全局设置，也不碰其他项目。",
+    "en": "No changes to global settings or other projects."
+  },
+  "project.enable": {
+    "zh": "为这个项目开启守候？",
+    "en": "Enable quota protection for this project?"
+  },
+  "project.files": {
+    "zh": "只在下方目录中创建两份接入文件。不需要为每个会话重新安装。",
+    "en": "Only two integration files will be added to the folder below. There is no per-session installation."
+  },
+  "action.enable": {
+    "zh": "开启项目守候",
+    "en": "Enable protection"
+  },
+  "project.confirm": {
+    "zh": "开启后需本人在 Codex 中确认权限，可随时移除。",
+    "en": "You confirm trust in Codex yourself. You can disconnect the project later."
+  },
+  "project.exists": {
+    "zh": "这个项目已经配置过",
+    "en": "This project is already configured"
+  },
+  "project.adopt": {
+    "zh": "兼容的旧配置可以直接沿用。不会改写接入文件，原先已授予的信任也无需重做。",
+    "en": "Reuse the compatible setup without changing its files or repeating an existing trust decision."
+  },
+  "action.adopt": {
+    "zh": "沿用现有接入",
+    "en": "Use existing setup"
+  },
+  "project.adoptScope": {
+    "zh": "只在本机保存你选择的模式和阈值。不接管正在运行且未启用守候的任务。",
+    "en": "Only the mode and threshold are saved locally. Already running, unprotected tasks stay unchanged."
+  },
+  "state.pending": {
+    "zh": "已配置，等待 Codex 首次接入",
+    "en": "Configured · waiting for the first Codex callback"
+  },
+  "state.holding": {
+    "zh": "额度不足，正在等恢复",
+    "en": "Quota low · waiting for a reset"
+  },
+  "state.unavailable": {
+    "zh": "暂时无法读取额度",
+    "en": "Quota temporarily unavailable"
+  },
+  "state.cancelled": {
+    "zh": "本次等待已停止",
+    "en": "Wait stopped"
+  },
+  "state.stopped": {
+    "zh": "本次守候已停止：读不到额度",
+    "en": "Protection stopped: quota unavailable"
+  },
+  "state.stale": {
+    "zh": "等待记录已过期，当前状态未知",
+    "en": "Old wait record · current status unknown"
+  },
+  "state.timeout": {
+    "zh": "本次等待已超时",
+    "en": "Wait timed out"
+  },
+  "state.released": {
+    "zh": "额度恢复，已放行原任务",
+    "en": "Quota refreshed · original task released"
+  },
+  "state.callback": {
+    "zh": "已收到 Codex 回调",
+    "en": "Codex callback received"
+  },
+  "help.trust": {
+    "zh": "首次请打开官方确认窗口，粘贴 /hooks，分别核对并信任两项。确认后回到原项目，正常发下一条任务。",
+    "en": "Open the official review window, enter /hooks, and review both entries before trusting them. Then send your next task in the project as usual."
+  },
+  "help.wait": {
+    "zh": "当前任务正在本机等待。保持电脑唤醒与网络连接，无需发送“继续”。",
+    "en": "Your task is waiting locally. Keep the computer awake and online; you do not need to send “continue”."
+  },
+  "help.unavailable": {
+    "zh": "请检查登录与网络。若连续读取失败，任务会停止而不是假装恢复。",
+    "en": "Check your connection and Codex sign-in. Repeated failed readings stop the task rather than falsely reporting a reset."
+  },
+  "help.last": {
+    "zh": "最近一次收到守候请求：",
+    "en": "Last protection request: "
+  },
+  "help.modeAll": {
+    "zh": "此项目的新任务无需手写标记。",
+    "en": "New tasks in this project need no marker."
+  },
+  "help.modeMarked": {
+    "zh": "只有第一行带 [quota-sleep] 的任务才会守候。",
+    "en": "Only tasks starting with [quota-sleep] on the first line are protected."
+  },
+  "help.adopted": {
+    "zh": "已有接入保持不变。请回到原会话正常发送下一条任务；若此前已授权，无需重复确认。",
+    "en": "Your original integration is unchanged. Send your next task normally; previously trusted hooks do not need approval again."
+  },
+  "action.stop": {
+    "zh": "停止等待",
+    "en": "Stop waiting"
+  },
+  "action.check": {
+    "zh": "检查接入状态",
+    "en": "Check connection"
+  },
+  "help.session": {
+    "zh": "已经确认但仍没反应？不必重启 Codex；先等当前任务结束，再在这个项目新开会话。",
+    "en": "Already confirmed? Let the current task finish, then open a new session in this project. You do not need to restart Codex."
+  },
+  "help.callback": {
+    "zh": "这是最近一次回调，不代表所有已打开的会话都已加载。面板关闭也不影响守候。",
+    "en": "This is the last callback, not a guarantee that every open session has loaded the hooks. Closing this panel does not stop protection."
+  },
+  "project.legacy": {
+    "zh": "检测到旧版接入",
+    "en": "Older integration detected"
+  },
+  "project.foreign": {
+    "zh": "此项目已有其他配置",
+    "en": "Another configuration is already present"
+  },
+  "help.legacy": {
+    "zh": "旧版守候仍保留，已信任的配置不会被本程序替换。可先在另一个项目体验新版。",
+    "en": "Your trusted integration will not be replaced. Try the new version in another project."
+  },
+  "help.foreign": {
+    "zh": "为免覆盖现有工具，本次未写入任何东西。可选择其他项目。",
+    "en": "Nothing was written, to protect your existing tools. You can choose another project."
+  },
+  "action.another": {
+    "zh": "选择其他项目",
+    "en": "Choose another project"
+  },
+  "help.unchanged": {
+    "zh": "原配置保持不变。",
+    "en": "The original configuration is unchanged."
+  },
+  "state.loading": {
+    "zh": "正在查看项目…",
+    "en": "Checking the project…"
+  },
+  "state.error": {
+    "zh": "未能读取项目",
+    "en": "Could not read the project"
+  },
+  "action.reselect": {
+    "zh": "重新选择",
+    "en": "Choose again"
+  },
+  "help.notActive": {
+    "zh": "未确认接入前不会显示为已生效。",
+    "en": "Protection is not shown as active until a callback is confirmed."
+  },
+  "error.reserve": {
+    "zh": "请输入 1 到 30 的整数，例如 8。",
+    "en": "Enter a whole number from 1 to 30, such as 8."
+  },
+  "confirm.adopt": {
+    "zh": "沿用这个项目现有的守候配置？本机只保存模式和阈值，不会改写原配置。\n\n",
+    "en": "Use this project's current integration? Only the local mode and threshold will be saved. Existing files will not change.\n\n"
+  },
+  "confirm.enable": {
+    "zh": "仅为以下项目开启守候？\n\n",
+    "en": "Enable protection only for this project?\n\n"
+  },
+  "confirm.files": {
+    "zh": "\n\n将新增 .codex/hooks.json 和 .codex/quota-sleep.receipt。首次信任由你完成，不会结束任何会话。",
+    "en": "\n\nAdds .codex/hooks.json and .codex/quota-sleep.receipt. You review trust yourself. No sessions will be closed."
+  },
+  "notice.adopted": {
+    "zh": "已沿用已有接入。回到原会话即可。",
+    "en": "Existing setup reused. Return to your original session."
+  },
+  "notice.enabled": {
+    "zh": "项目设置已写入。下一步：亲自在官方窗口核对权限。",
+    "en": "Project settings saved. Next, review the permissions in the official Codex window."
+  },
+  "notice.saved": {
+    "zh": "设置已保存，无需重新安装或再次确认相同的接入配置。",
+    "en": "Settings saved. No reinstall or repeat approval is needed."
+  },
+  "confirm.review": {
+    "zh": "将打开官方 Codex 确认窗口，不会自动同意任何权限。\n\n将复制 /hooks。请粘贴到官方窗口并回车，核对 UserPromptSubmit 与 PreToolUse，只信任你认可的两项。完成后关掉该窗口即可。",
+    "en": "Open the official Codex review window? No permissions are approved automatically.\n\n/hooks will be copied. Enter it in Codex and review UserPromptSubmit and PreToolUse. Only trust entries you recognize. You can then close the review window."
+  },
+  "notice.review": {
+    "zh": "已请求打开官方窗口。请粘贴或输入 /hooks 并亲自确认。",
+    "en": "Review window requested. Enter /hooks in Codex and confirm the entries yourself."
+  },
+  "confirm.cancel": {
+    "zh": "停止所选项目里当前正在等待的任务？不会购买额度，也不会结束其他项目。",
+    "en": "Stop the current waits in this project? This does not buy quota or end tasks in other projects."
+  },
+  "notice.cancelPrefix": {
+    "zh": "已发出停止请求：",
+    "en": "Stop requests sent: "
+  },
+  "notice.cancelSuffix": {
+    "zh": " 项。",
+    "en": "."
+  },
+  "help.stopFirst": {
+    "zh": "请先停止正在等待的任务，再移除接入。",
+    "en": "Stop current waits before removing the integration."
+  },
+  "confirm.unmanage": {
+    "zh": "停止由图形版管理此项目？旧版接入文件和信任保持原样。",
+    "en": "Stop managing this project from the desktop app? Its previous integration and trust settings stay in place."
+  },
+  "confirm.remove": {
+    "zh": "移除这个项目的守候？\n",
+    "en": "Remove protection from this project?\n"
+  },
+  "confirm.removeScope": {
+    "zh": "\n只移除本工具创建且未被修改的两份文件。不会更改 Codex 的全局权限。",
+    "en": "\nOnly the two unchanged files created by Quota Sleep will be removed. Global Codex permissions will not change."
+  },
+  "notice.restored": {
+    "zh": "已恢复旧版模式，原配置未改动。",
+    "en": "Previous mode restored. The original configuration was not changed."
+  },
+  "notice.removed": {
+    "zh": "已移除项目接入。原任务、文件和其他工具不受影响。",
+    "en": "Integration removed. Existing tasks, other files, and other tools are unaffected."
+  },
+  "event.holding": {
+    "zh": "开始等待",
+    "en": "Wait started"
+  },
+  "event.sample": {
+    "zh": "等待中 · 额度采样",
+    "en": "Waiting · quota sample"
+  },
+  "event.expired": {
+    "zh": "额度源仍返回旧窗口，将重读",
+    "en": "The provider still reports the previous window; retrying"
+  },
+  "event.unavailable": {
+    "zh": "额度暂时读不到",
+    "en": "Quota temporarily unavailable"
+  },
+  "event.recovered": {
+    "zh": "已能重新读取额度",
+    "en": "Quota readings available again"
+  },
+  "event.released": {
+    "zh": "额度已恢复，放行",
+    "en": "Quota refreshed · task released"
+  },
+  "event.cancelled": {
+    "zh": "已取消",
+    "en": "Cancelled"
+  },
+  "event.timeout": {
+    "zh": "等待超时",
+    "en": "Wait timed out"
+  },
+  "event.stopped": {
+    "zh": "停止：连续读不到额度",
+    "en": "Stopped after repeated failed readings"
+  },
+  "history.title": {
+    "zh": "守候记录",
+    "en": "Wait history"
+  },
+  "history.caption": {
+    "zh": "此项目 · 最近 7 天。仅记录守候事件和账户额度，不读取对话、命令或 Codex 网络连接。",
+    "en": "This project · last 7 days. Only wait events and account quota are recorded, not conversations, commands, or Codex network traffic."
+  },
+  "history.export": {
+    "zh": "导出匿名记录…",
+    "en": "Export anonymous report…"
+  },
+  "history.turn": {
+    "zh": "   ·   轮次 ",
+    "en": "   ·   Turn "
+  },
+  "history.tool": {
+    "zh": "执行工具前",
+    "en": "Before tool"
+  },
+  "history.submit": {
+    "zh": "提交前",
+    "en": "Before prompt"
+  },
+  "history.five": {
+    "zh": "   ·   五小时 ",
+    "en": "   ·   5-hour "
+  },
+  "history.week": {
+    "zh": " / 每周 ",
+    "en": " / weekly "
+  },
+  "history.empty": {
+    "zh": "还没有等待记录。下次触发守候时，这里会显示时间和额度。",
+    "en": "No waits recorded yet. When a wait starts, its time and quota readings will appear here."
+  },
+  "history.saved": {
+    "zh": "已保存到你选择的位置。",
+    "en": "Saved to your chosen location."
+  },
+  "history.failed": {
+    "zh": "未保存，请换个位置。",
+    "en": "Not saved. Try another location."
+  },
+  "history.denied": {
+    "zh": "无权写入这个位置。",
+    "en": "No permission to write to this location."
+  },
+  "demo.wait": {
+    "zh": "演示：剩余 4%，本次任务先等待。（模拟值，不是你的账户额度）",
+    "en": "Demo: 4% remaining. The task waits. These are sample readings, not your account quota."
+  },
+  "demo.ready": {
+    "zh": "演示：额度恢复，原任务继续。实际守候无需打开此面板。",
+    "en": "Demo: quota refreshed; the original task continues. Real waits work with this panel closed."
+  },
+  "footer.scope": {
+    "zh": "只读查看额度；不购买额度，不会替你批准命令。",
+    "en": "Read-only quota checks. No quota purchases or automatic command approvals."
+  },
+  "quota.title": {
+    "zh": "账户额度",
+    "en": "Account quota"
+  },
+  "quota.connecting": {
+    "zh": "正在连接 Codex…",
+    "en": "Connecting to Codex…"
+  },
+  "quota.five": {
+    "zh": "五小时剩余",
+    "en": "5-hour remaining"
+  },
+  "quota.week": {
+    "zh": "每周剩余",
+    "en": "Weekly remaining"
+  },
+  "quota.refresh": {
+    "zh": "刷新额度",
+    "en": "Refresh quota"
+  },
+  "project.label": {
+    "zh": "项目守候",
+    "en": "Project protection"
+  },
+  "project.start": {
+    "zh": "选你在 Codex 里打开的文件夹。接入后，额度低时任务在原地等，额度恢复再继续。",
+    "en": "Choose the folder you use in Codex. Tasks wait when quota runs low and resume after the reset."
+  },
+  "action.change": {
+    "zh": "切换项目",
+    "en": "Switch project"
+  },
+  "action.review": {
+    "zh": "打开官方确认窗口",
+    "en": "Open Codex trust review"
+  },
+  "action.marker": {
+    "zh": "复制任务标记",
+    "en": "Copy task marker"
+  },
+  "project.safety": {
+    "zh": "不会中断你正在运行的任务，也不会更改其他项目。",
+    "en": "Does not interrupt running tasks or change other projects."
+  },
+  "settings.title": {
+    "zh": "守候方式",
+    "en": "Protection settings"
+  },
+  "settings.note": {
+    "zh": "接入后可以随时修改，无需重装。已开始的一次等待沿用原设置。",
+    "en": "Change these at any time. A wait already in progress keeps its original settings."
+  },
+  "settings.scope": {
+    "zh": "触发范围",
+    "en": "Protect"
+  },
+  "settings.all": {
+    "zh": "这个项目的所有新任务",
+    "en": "All new tasks in this project"
+  },
+  "settings.marked": {
+    "zh": "只守候我标记的任务",
+    "en": "Only tasks I mark"
+  },
+  "settings.threshold": {
+    "zh": "剩余额度 ≤",
+    "en": "Remaining quota ≤"
+  },
+  "settings.save": {
+    "zh": "保存设置",
+    "en": "Save settings"
+  },
+  "guide.title": {
+    "zh": "第一次使用",
+    "en": "Getting started"
+  },
+  "guide.steps": {
+    "zh": "选项目　→　一次官方确认　→　照常发任务",
+    "en": "Choose a project → review trust once → send tasks as usual"
+  },
+  "guide.close": {
+    "zh": "设置完成就能关掉这个面板；不用每天来打卡，也不用换一个地方聊天。",
+    "en": "Once set up, you can close this panel and keep using Codex as usual."
+  },
+  "guide.more": {
+    "zh": "使用说明与管理",
+    "en": "Help and project management"
+  },
+  "guide.detail": {
+    "zh": "① 每个项目首次需要在 Codex 官方窗口亲自确认两项守候权限。② 回到 Codex，正常发任务。若已有会话未加载守候，等它结束后，在同一个项目新开会话，无需退出整个 Codex。③ 面板可以关闭，已接入的项目仍会守候。电脑需保持唤醒与联网。",
+    "en": "① Review both protection hooks yourself in the official Codex window once per project. ② Send your task as usual. If an existing session hasn't loaded the hooks, let it finish and open a new session in the same project. You do not need to exit Codex. ③ You can close this panel; keep your computer awake and online."
+  },
+  "action.cancel": {
+    "zh": "停止此项目的等待",
+    "en": "Stop waits in this project"
+  },
+  "action.remove": {
+    "zh": "移除此项目的接入",
+    "en": "Remove this integration"
+  },
+  "action.demo": {
+    "zh": "看 3 秒演示（不耗额度）",
+    "en": "Try a 3-second demo (no quota used)"
+  },
+  "bridge.reserve": {
+    "zh": "提醒阈值须为 1–30%，守候模式无效。",
+    "en": "Use a threshold of 1–30% and choose a valid protection mode."
+  },
+  "bridge.processor": {
+    "zh": "无法识别 Windows 系统命令处理器。",
+    "en": "Windows command processor not recognized."
+  },
+  "bridge.foreign": {
+    "zh": "此项目已有配置；未覆盖也未移除。",
+    "en": "This project is already configured. Nothing was overwritten or removed."
+  },
+  "bridge.values": {
+    "zh": "设置值无效。",
+    "en": "Invalid settings."
+  },
+  "bridge.unmanaged": {
+    "zh": "只可移除本工具管理且未经改动的配置。",
+    "en": "Only unchanged configurations managed by Quota Sleep can be removed."
+  },
+  "bridge.first": {
+    "zh": "请先为此项目开启守候。",
+    "en": "Enable protection for this project first."
+  },
+  "bridge.unsupported": {
+    "zh": "当前项目不是图形版管理的配置。",
+    "en": "This project's settings are not managed by the desktop app."
+  },
+  "bridge.action": {
+    "zh": "未知操作。",
+    "en": "Unknown operation."
+  },
+  "bridge.missing": {
+    "zh": "找不到项目目录或 Codex 程序。",
+    "en": "Project directory or Codex program not found."
+  },
+  "bridge.access": {
+    "zh": "没有访问该目录的权限，未确认接入。",
+    "en": "Permission denied for this directory. Integration was not confirmed."
+  },
+  "bridge.codex": {
+    "zh": "未找到 Codex。请先打开并登录官方 Codex 桌面端，再点刷新。",
+    "en": "Codex was not found. Open the official Codex desktop app, sign in, and refresh."
+  },
+  "bridge.quota": {
+    "zh": "未能读取有效额度。请确认 Codex 已登录、网络正常，再点刷新。",
+    "en": "A valid quota reading was not available. Check your network and Codex sign-in, then refresh."
+  },
+  "bridge.path": {
+    "zh": "此路径含暂不支持的命令符号。尚未接入，请使用只含文字、数字、空格、横线的路径。",
+    "en": "This path contains unsupported shell characters. Nothing was connected. Choose a path with letters, numbers, spaces, or hyphens."
+  },
+  "bridge.root": {
+    "zh": "请选择具体项目，不要选择整个磁盘或用户主目录。",
+    "en": "Choose a specific project folder, not a drive root or your home folder."
+  },
+  "bridge.link": {
+    "zh": "为避免写入其他位置，不接入通过链接重定向的配置目录。",
+    "en": "Linked configuration directories are not supported, to avoid writing to another location."
+  },
+  "bridge.generic": {
+    "zh": "操作未能确认完成。请重新选择项目或刷新状态。",
+    "en": "Could not confirm the operation. Select the project again or refresh its status."
+  },
+  "separator.sentence": {
+    "zh": "。",
+    "en": ". "
+  },
+  "language.label": {
+    "zh": "语言 / Language",
+    "en": "Language / 语言"
+  },
+  "language.auto": {
+    "zh": "跟随系统 / Auto",
+    "en": "System default / 自动"
+  },
+  "language.saveError": {
+    "zh": "本次已切换语言，但未能保存偏好。",
+    "en": "Language changed for this session; your preference could not be saved."
+  }
+}

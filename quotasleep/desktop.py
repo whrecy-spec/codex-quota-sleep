@@ -19,6 +19,33 @@ LABEL = 'Codex Quota Sleep desktop project v2'
 MAX_WAIT = 21600
 
 
+# Backward-compatible error text for earlier clients. Localized clients use the stable code.
+ERROR_TEXT = {
+    'bridge.reserve': '提醒阈值须为 1–30%，守候模式无效。',
+    'bridge.processor': '无法识别 Windows 系统命令处理器。',
+    'bridge.foreign': '此项目已有配置；未覆盖也未移除。',
+    'bridge.values': '设置值无效。',
+    'bridge.unmanaged': '只可移除本工具管理且未经改动的配置。',
+    'bridge.first': '请先为此项目开启守候。',
+    'bridge.unsupported': '当前项目不是图形版管理的配置。',
+    'bridge.action': '未知操作。',
+    'bridge.missing': '找不到项目目录或 Codex 程序。',
+    'bridge.access': '没有访问该目录的权限，未确认接入。',
+    'bridge.codex': '未找到 Codex。请先打开并登录官方 Codex 桌面端，再点刷新。',
+    'bridge.quota': '未能读取有效额度。请确认 Codex 已登录、网络正常，再点刷新。',
+    'bridge.path': '此路径含暂不支持的命令符号。尚未接入，请使用只含文字、数字、空格、横线的路径。',
+    'bridge.root': '请选择具体项目，不要选择整个磁盘或用户主目录。',
+    'bridge.link': '为避免写入其他位置，不接入通过链接重定向的配置目录。',
+    'bridge.generic': '操作未能确认完成。请重新选择项目或刷新状态。',
+}
+
+
+class DesktopError(ValueError):
+    def __init__(self, code):
+        self.code = code
+        super().__init__(ERROR_TEXT[code])
+
+
 def prefs_db():
     return db_path().parent / 'desktop-profiles.sqlite3'
 
@@ -48,7 +75,7 @@ def read_prefs(root):
 
 def set_prefs(root, reserve, mode):
     if type(reserve) is not int or not 1 <= reserve <= 30 or mode not in ('all', 'marked'):
-        raise ValueError('提醒阈值须为 1–30%，守候模式无效。')
+        raise DesktopError('bridge.reserve')
     c = connect(True)
     try:
         with c:
@@ -99,17 +126,17 @@ def definition(root):
     r = install.cmd_part(Path(root).resolve())
     cmd=str(Path(os.environ.get('SystemRoot','C:/Windows'))/'System32'/'cmd.exe')
     if os.name=='nt' and (not Path(cmd).is_absolute() or not Path(cmd).is_file() or ' ' in cmd):
-        raise ValueError('无法识别 Windows 系统命令处理器。')
+        raise DesktopError('bridge.processor')
     command = (f'{cmd} /d /c call {exe} -I -B {entry}' if os.name=='nt'
                else f'{exe} -I -B {entry}')+f' hook --desktop --project {r}'
-    spec=dict(type='command',command=command,timeout=MAX_WAIT+45,statusMessage='Quota Sleep · 正在检查可用额度')
+    spec=dict(type='command',command=command,timeout=MAX_WAIT+45,statusMessage='Quota Sleep · Checking quota / 正在检查可用额度')
     return (json.dumps({'description':LABEL,'hooks':{n:[{'hooks':[spec]}] for n in ('UserPromptSubmit','PreToolUse')}},ensure_ascii=False,indent=2)+'\n').encode()
 
 
 def attach(root, reserve, mode):
-    if kind(root)!='new': raise ValueError('此项目已有配置；未覆盖也未移除。')
+    if kind(root)!='new': raise DesktopError('bridge.foreign')
     data=definition(root)
-    if not 1<=reserve<=30 or mode not in ('all','marked'): raise ValueError('设置值无效。')
+    if not 1<=reserve<=30 or mode not in ('all','marked'): raise DesktopError('bridge.values')
     target,receipt=install.paths(root); target.parent.mkdir(exist_ok=True)
     with receipt.open('x',encoding='utf-8') as f: f.write(hashlib.sha256(data).hexdigest())
     try:
@@ -123,7 +150,7 @@ def attach(root, reserve, mode):
 
 
 def detach(root):
-    if kind(root)!='managed': raise ValueError('只可移除本工具管理且未经改动的配置。')
+    if kind(root)!='managed': raise DesktopError('bridge.unmanaged')
     target,receipt=install.paths(root)
     target.unlink(); receipt.unlink(); delete_prefs(root)
 
@@ -146,7 +173,7 @@ def snapshot(root):
 
 
 def review(root):
-    if kind(root) not in ('managed','adopted'): raise ValueError('请先为此项目开启守候。')
+    if kind(root) not in ('managed','adopted'): raise DesktopError('bridge.first')
     # Official interactive trust only; no injected keys, commands, prompt or escalation.
     exe=provider.resolve()
     env=dict(os.environ,TERM='xterm-256color')
@@ -170,14 +197,14 @@ def dispatch(req):
         if kind(root)=='adoptable': set_prefs(root,req['reserve'],req['mode'])
         else: attach(root,req['reserve'],req['mode'])
     elif act=='settings':
-        if kind(root) not in ('managed','adopted'): raise ValueError('当前项目不是图形版管理的配置。')
+        if kind(root) not in ('managed','adopted'): raise DesktopError('bridge.unsupported')
         set_prefs(root,req['reserve'],req['mode'])
     elif act=='detach':
         if kind(root)=='adopted': delete_prefs(root)
         else: detach(root)
     elif act=='review': return review(root)
     elif act=='cancel':
-        if kind(root) not in ('managed','adopted'): raise ValueError('当前项目不是图形版管理的配置。')
+        if kind(root) not in ('managed','adopted'): raise DesktopError('bridge.unsupported')
         if db_path().exists():
             # Only signal currently waiting/unavailable rows. Completed or unrelated
             # rows must not be cancelled as a side effect of the desktop button.
@@ -186,7 +213,7 @@ def dispatch(req):
                 n=c.execute("UPDATE turns SET cancel=1,status='cancelled',seen=? WHERE root=? AND cancel=0 AND status IN ('holding','quota unavailable')",(time.time(),root_id(root))).rowcount
         else: n=0
         return dict(cancelled=n)
-    else: raise ValueError('未知操作。')
+    else: raise DesktopError('bridge.action')
     return snapshot(root)
 
 
@@ -197,14 +224,14 @@ def main():
         print(json.dumps(dict(ok=True,data=data),ensure_ascii=True))
     except Exception as exc:
         s=str(exc)
-        if isinstance(exc,FileNotFoundError): msg='找不到项目目录或 Codex 程序。'
-        elif isinstance(exc,PermissionError): msg='没有访问该目录的权限，未确认接入。'
-        elif 'Codex executable' in s: msg='未找到 Codex。请先打开并登录官方 Codex 桌面端，再点刷新。'
-        elif 'RPC' in s or 'timed out' in s or 'quota' in s or 'window' in s: msg='未能读取有效额度。请确认 Codex 已登录、网络正常，再点刷新。'
-        elif 'shell characters' in s: msg='此路径含暂不支持的命令符号。尚未接入，请使用只含文字、数字、空格、横线的路径。'
-        elif 'dedicated project' in s: msg='请选择具体项目，不要选择整个磁盘或用户主目录。'
-        elif 'linked' in s: msg='为避免写入其他位置，不接入通过链接重定向的配置目录。'
-        elif isinstance(exc,ValueError) and any(ord(ch)>127 for ch in s): msg=s
-        else: msg='操作未能确认完成。请重新选择项目或刷新状态。'
-        print(json.dumps(dict(ok=False,error=msg),ensure_ascii=True))
+        if isinstance(exc,FileNotFoundError): code='bridge.missing'
+        elif isinstance(exc,PermissionError): code='bridge.access'
+        elif 'Codex executable' in s: code='bridge.codex'
+        elif 'RPC' in s or 'timed out' in s or 'quota' in s or 'window' in s: code='bridge.quota'
+        elif 'shell characters' in s: code='bridge.path'
+        elif 'dedicated project' in s: code='bridge.root'
+        elif 'linked' in s: code='bridge.link'
+        elif isinstance(exc,DesktopError): code=exc.code
+        else: code='bridge.generic'
+        print(json.dumps(dict(ok=False,error=ERROR_TEXT[code],errorCode=code),ensure_ascii=True))
     return 0

@@ -2,9 +2,11 @@
 
 让 Codex 长任务在额度低时先等一等。到了提交任务或调用工具的节点，Quota Sleep 会读取五小时和每周额度；余量不足就留在原地，等自然重置后放行。早上回来，不用自己再发一句「继续」。
 
-[下载 Windows x64 便携包](https://github.com/whrecy-spec/codex-quota-sleep/releases/download/v0.2.0-alpha.2/QuotaSleep-Windows-x64.zip) · [版本与更新](https://github.com/whrecy-spec/codex-quota-sleep/releases) · [English](README.en.md)
+[下载 Windows x64 便携包](https://github.com/whrecy-spec/codex-quota-sleep/releases/download/v0.2.0-alpha.3/QuotaSleep-Windows-x64.zip) · [版本与更新](https://github.com/whrecy-spec/codex-quota-sleep/releases) · [English](README.en.md)
 
 ![额度守候桌面首页](docs/images/welcome.png)
+
+**中英双语**：界面首次随 Windows 显示语言选择中文或英文；右上角可随时手动切换，偏好保存在本机，不改项目配置。
 
 ## 三步开始
 

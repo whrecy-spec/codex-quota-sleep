@@ -22,3 +22,17 @@ For an optional native schema check run **python -B tools/native_discovery.py --
 ## Historical regression
 
 The first real runs did not enroll a task whose marker had been serialized with a single Markdown hard-break backslash. Regression tests now accept this exact first-line marker for LF and CRLF and reject extra text, repeated backslashes or a marker inside the body.
+
+
+## Bilingual desktop (v0.2.0-alpha.3)
+- Added catalog and XAML checks, a packaged-layout bridge error regression, and an isolated language-preference executable fixture. The WPF QA journey now checks initial locale, live English/Chinese text, editable threshold preservation and an unchanged project hook.
+- Cloud verification uses the public v0.2.0-alpha.2 tree, Windows .NET Framework 4.8 reference assemblies for compilation, and disposable projects/profiles. Native WPF rendering, OS dialog layout, and full Windows GUI automation require a Windows run; cross-compilation alone does not validate them.
+
+
+### Windows acceptance of the bilingual desktop
+
+All 66 Python tests passed on Windows x64. The packaged executable (extracted from the ZIP) ran its isolated WPF QA on a Chinese-language Windows system: startup, live English/Chinese switching without losing an unsaved threshold, unchanged hook definitions, and local report export. The English welcome screenshot in the README comes from this run.
+
+For the ordinary window journey, run `tools/desktop_journey.ps1 -Language en -PackagedExe <extracted-exe>` and repeat with `zh`. Both passed: enable a synthetic project, locate the trust-review control (without opening Codex or granting trust), save a reserve, open a populated Wait history, verify export availability, run the three-second no-quota demo, and remove only the fixture. The fixture supplies its own project directory instead of interacting with a user's folder picker.
+
+`tests/LocaleRelaunchFixture.cs` independently starts the identical packaged entry point twice, once for each process. It sets en-US UI culture only in the test host, not in Windows. A fresh profile selected English automatically; switching to Chinese took effect immediately and persisted on the second process; choosing System default returned it to English. The welcome screen's primary controls fit within the window at 850 and 640 logical pixels. The native Windows folder picker and official Codex review window use their own languages.

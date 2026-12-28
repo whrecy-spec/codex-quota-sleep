@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0-alpha.3 · Bilingual Windows desktop
+- One Windows app now supports English and Simplified Chinese. Auto follows the Windows display language (Chinese → Simplified Chinese, otherwise English); manual choices persist per user and take effect without reloading projects.
+- Localized setup, quota and guard states, confirmations, errors, wait history and quick-start guides. No changes to quota policy, diagnostic JSON, or existing hook trust.
+
 ## 0.2.0-alpha.2 · Windows public alpha
 - Local project wait history, anonymous JSON export and bounded retention.
 - Reset-aware cache and bounded retries when the quota provider still returns an expired window.

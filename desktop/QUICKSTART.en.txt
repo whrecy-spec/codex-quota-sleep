@@ -1,0 +1,11 @@
+Quota Sleep for Windows x64
+
+1. Unzip and double-click QuotaSleep.exe. No separate Python install or administrator rights are needed.
+   The top-right language menu offers System default, Simplified Chinese, and English. Changes apply immediately and are remembered on this computer.
+2. Choose the project folder you use in Codex and click Enable protection.
+3. Click Open Codex trust review. Enter /hooks in Codex. Review UserPromptSubmit and PreToolUse yourself before trusting either.
+4. Send tasks in your project as usual. Keep the computer awake and online with Codex running. You can close the dashboard.
+5. Open Wait history for the readings, wait and release times. Export anonymous report saves a JSON file only when you choose to.
+
+Upgrading an earlier desktop preview: wait for any active task to finish. If the project still uses the old runtime, remove its integration with its original dashboard before connecting the new build. Changing the app language does not change existing hooks or their trust.
+This Windows x64 alpha is unsigned. Source code is MIT licensed; see THIRD-PARTY.txt for bundled component notices.

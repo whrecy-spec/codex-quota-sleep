@@ -40,15 +40,17 @@ def build():
         exe=work/'QuotaSleep.exe'; ico=work/'QuotaSleep.ico';ico.write_bytes(icon())
         subprocess.run([str(csc),'/nologo','/target:winexe','/platform:x64','/optimize+','/utf8output','/codepage:65001',
                         '/out:'+str(exe),'/win32icon:'+str(ico),'/resource:'+str(payload)+',payload.zip','/resource:'+str(ident)+',build.id',
-                        '/resource:'+str(ROOT/'desktop/Dashboard.xaml')+',dashboard.xaml','/win32manifest:'+str(ROOT/'desktop/app.manifest'),
+                        '/resource:'+str(ROOT/'desktop/Dashboard.xaml')+',dashboard.xaml',
+                        '/resource:'+str(ROOT/'desktop/strings.json')+',strings.json','/win32manifest:'+str(ROOT/'desktop/app.manifest'),
                         *['/reference:'+str(wpf/(a+'.dll')) for a in ['WindowsBase','PresentationCore','PresentationFramework']],
                         '/reference:System.Xaml.dll','/reference:System.Windows.Forms.dll','/reference:System.Web.Extensions.dll',
                         '/reference:System.IO.Compression.dll','/reference:System.IO.Compression.FileSystem.dll',
-                        str(ROOT/'desktop/Program.cs')],check=True)
+                        str(ROOT/'desktop/LanguagePreference.cs'),str(ROOT/'desktop/Localization.cs'),str(ROOT/'desktop/Program.cs')],check=True)
         shutil.copyfile(exe,ROOT/'QuotaSleep.exe')
         with zipfile.ZipFile(dist/'QuotaSleep-Windows-x64.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
             z.write(exe,'QuotaSleep.exe')
             z.write(ROOT/'desktop/QUICKSTART.txt','快速开始.txt')
+            z.write(ROOT/'desktop/QUICKSTART.en.txt','QUICKSTART.en.txt')
             z.write(ROOT/'LICENSE','LICENSE.txt')
             z.write(ROOT/'desktop/THIRD-PARTY.txt','THIRD-PARTY.txt')
     print('Desktop:',ROOT/'QuotaSleep.exe', (ROOT/'QuotaSleep.exe').stat().st_size,'bytes')
